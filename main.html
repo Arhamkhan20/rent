@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rent a Ride | Car Rental</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="#home" class="logo">
+            <i class="fa-solid fa-car-side"></i>
+            <span>Rent a <b>Ride</b></span>
+        </a>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#cars">Cars</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="nav-button" onclick="scrollToCars()">
+            Rent a Car
+        </button>
+
+        <button class="menu-button" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="small-heading">
+                <i class="fa-solid fa-location-dot"></i>
+                Your journey starts here
+            </span>
+
+            <h1>
+                Find Your Perfect
+                <span>Ride</span>
+            </h1>
+
+            <p>
+                Rent premium cars at affordable prices.
+                Easy booking, flexible rentals and reliable
+                vehicles for every journey.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" onclick="scrollToCars()">
+                    Explore Cars
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button class="secondary-btn" onclick="showContact()">
+                    Contact Us
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section">
+
+    <div class="container">
+
+        <div class="search-box">
+
+            <div class="search-item">
+
+                <label>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Pick-up Location
+                </label>
+
+                <select id="location">
+                    <option>Hyderabad</option>
+                    <option>Vijayawada</option>
+                    <option>Visakhapatnam</option>
+                    <option>Bengaluru</option>
+                    <option>Chennai</option>
+                    <option>Mumbai</option>
+                    <option>Delhi</option>
+                </select>
+
+            </div>
+
+            <div class="search-item">
+
+                <label>
+                    <i class="fa-solid fa-calendar"></i>
+                    Pick-up Date
+                </label>
+
+                <input type="date" id="pickupDate">
+
+            </div>
+
+            <div class="search-item">
+
+                <label>
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Drop-off Date
+                </label>
+
+                <input type="date" id="dropoffDate">
+
+            </div>
+
+            <button class="search-button" onclick="searchCars()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search Cars
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="container features-grid">
+
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <div>
+                <h3>Wide Selection</h3>
+                <p>Choose from economy, luxury and sports cars.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fa-solid fa-tag"></i>
+            </div>
+
+            <div>
+                <h3>Best Prices</h3>
+                <p>Affordable prices with no hidden charges.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <h3>24/7 Support</h3>
+                <p>Our support team is always here for you.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <h3>Safe & Reliable</h3>
+                <p>Clean and well-maintained vehicles.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CARS ================= -->
+
+<section class="cars-section" id="cars">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span>OUR FLEET</span>
+
+                <h2>
+                    Choose Your
+                    <strong>Perfect Car</strong>
+                </h2>
+            </div>
+
+            <p>
+                From comfortable SUVs to premium luxury
+                and sports vehicles, find the perfect ride.
+            </p>
+
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All Cars
+            </button>
+
+            <button class="filter-btn" data-filter="suv">
+                SUV
+            </button>
+
+            <button class="filter-btn" data-filter="luxury">
+                Luxury
+            </button>
+
+            <button class="filter-btn" data-filter="sports">
+                Sports
+            </button>
+
+            <button class="filter-btn" data-filter="sedan">
+                Sedan
+            </button>
+
+            <button class="filter-btn" data-filter="economy">
+                Economy
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="car-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="carSearch"
+                placeholder="Search car name...">
+
+        </div>
+
+
+        <!-- CAR GRID -->
+
+        <div class="cars-grid" id="carsGrid">
+
+
+            <!-- DEFENDER -->
+
+            <div class="car-card" data-category="suv" data-name="Land Rover Defender">
+
+                <div class="car-image">
+
+                    <img src="https://www.carandbike.com/_next/image?url=https:%2F%2Fimages.carandbike.com%2Fcar-images%2Fgallery%2Fland-rover%2Fdefender%2Fexterior%2Fdsc02306.jpg%3Fv%3D1750396449&w=1920&q=90"
+                         alt="Land Rover Defender">
+
+                    <span class="car-badge premium">Premium</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Land Rover Defender</h3>
+                            <span>SUV</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.9
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹8,499</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Land Rover Defender',8499)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- RANGE ROVER -->
+
+            <div class="car-card" data-category="suv" data-name="Range Rover Sport">
+
+                <div class="car-image">
+
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.gPR-bekmeoXu5W7AI4C8ZAHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                         alt="Range Rover Sport">
+
+                    <span class="car-badge premium">Premium</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+                        <div>
+                            <h3>Range Rover Sport</h3>
+                            <span>SUV</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹8,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Range Rover Sport',8999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- BMW 5 -->
+
+            <div class="car-card" data-category="luxury" data-name="BMW 5 Series">
+
+                <div class="car-image">
+
+                    <img src="https://cdn.motor1.com/images/mgl/ZnG9lA/s1/2024-bmw-5-series-first-drive-review.jpg"
+                         alt="BMW 5 Series">
+
+                    <span class="car-badge premium">Luxury</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>BMW 5 Series</h3>
+                            <span>Luxury</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.9
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹7,499</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('BMW 5 Series',7499)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- PORSCHE -->
+
+            <div class="car-card" data-category="sports" data-name="Porsche 911">
+
+                <div class="car-image">
+
+                    <img src="https://th.bing.com/th/id/OIP.pUKmtu4KYJFZ3m8a8LLrOgHaEK?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                         alt="Porsche 911">
+
+                    <span class="car-badge sports">Sports</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Porsche 911</h3>
+                            <span>Sports</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            5.0
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 2 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹14,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Porsche 911',14999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- MERCEDES -->
+
+            <div class="car-card" data-category="luxury" data-name="Mercedes GLE">
+
+                <div class="car-image">
+
+                    <img src="https://static1.topspeedimages.com/wordpress/wp-content/uploads/2024/06/2024-mercedes-benz-gle-2.jpg"
+                         alt="Mercedes GLE">
+
+                    <span class="car-badge premium">Premium</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Mercedes GLE</h3>
+                            <span>Luxury SUV</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.8
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹9,499</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Mercedes GLE',9499)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- BMW M4 -->
+
+            <div class="car-card" data-category="sports" data-name="BMW M4">
+
+                <div class="car-image">
+
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.L_Keyx79beGGS5PdJTV4sgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                         alt="BMW M4">
+
+                    <span class="car-badge sports">Sports</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>BMW M4</h3>
+                            <span>Sports</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.9
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 4 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹10,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('BMW M4',10999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- ================= ADDITIONAL CARS ================= -->
+
+
+            <!-- AUDI A6 -->
+
+            <div class="car-card" data-category="luxury" data-name="Audi A6">
+
+                <div class="car-image">
+
+                    <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=80"
+                         alt="Audi A6">
+
+                    <span class="car-badge premium">Luxury</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+                        <div>
+                            <h3>Audi A6</h3>
+                            <span>Luxury Sedan</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹6,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Audi A6',6999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- TOYOTA FORTUNER -->
+
+            <div class="car-card" data-category="suv" data-name="Toyota Fortuner">
+
+                <div class="car-image">
+
+                    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80"
+                         alt="Toyota Fortuner">
+
+                    <span class="car-badge">SUV</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Toyota Fortuner</h3>
+                            <span>SUV</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.7
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 7 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹5,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Toyota Fortuner',5999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- HONDA CITY -->
+
+            <div class="car-card" data-category="sedan" data-name="Honda City">
+
+                <div class="car-image">
+
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80"
+                         alt="Honda City">
+
+                    <span class="car-badge">Sedan</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Honda City</h3>
+                            <span>Sedan</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.6
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹2,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Honda City',2999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- MAHINDRA THAR -->
+
+            <div class="car-card" data-category="suv" data-name="Mahindra Thar">
+
+                <div class="car-image">
+
+                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=80"
+                         alt="Mahindra Thar">
+
+                    <span class="car-badge">SUV</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Mahindra Thar</h3>
+                            <span>Adventure SUV</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.7
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 4 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                        <span><i class="fa-solid fa-gears"></i> Manual</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹3,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Mahindra Thar',3999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- SWIFT -->
+
+            <div class="car-card" data-category="economy" data-name="Maruti Swift">
+
+                <div class="car-image">
+
+                    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1000&q=80"
+                         alt="Maruti Swift">
+
+                    <span class="car-badge">Economy</span>
+
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-title">
+
+                        <div>
+                            <h3>Maruti Swift</h3>
+                            <span>Economy</span>
+                        </div>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            4.5
+                        </div>
+
+                    </div>
+
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                        <span><i class="fa-solid fa-gears"></i> Manual</span>
+                    </div>
+
+                    <div class="car-bottom">
+
+                        <div class="price">
+                            <strong>₹1,999</strong>
+                            <span>/ day</span>
+                        </div>
+
+                        <button class="rent-btn"
+                                onclick="openBooking('Maruti Swift',1999)">
+                            Rent Now
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="no-results" id="noResults">
+            <i class="fa-solid fa-car"></i>
+            <h3>No cars found</h3>
+            <p>Try another car name or category.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="section-heading center">
+
+            <span>WHY RENT A RIDE?</span>
+
+            <h2>
+                Everything You Need
+                <strong>For Your Journey</strong>
+            </h2>
+
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3>Flexible Rental</h3>
+                <p>Rent a car for a few hours, one day or several weeks.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h3>Affordable Pricing</h3>
+                <p>Transparent pricing with no unexpected charges.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-road"></i>
+                </div>
+                <h3>Unlimited Freedom</h3>
+                <p>Travel wherever you want with your rental car.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+                <h3>Fully Insured</h3>
+                <p>Drive confidently with reliable protection.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <div class="about-card">
+                <i class="fa-solid fa-car"></i>
+                <strong>500+</strong>
+                <span>Happy Customers</span>
+            </div>
+
+        </div>
+
+        <div class="about-text">
+
+            <span>ABOUT RENT A RIDE</span>
+
+            <h2>
+                Your Trusted
+                <strong>Travel Partner</strong>
+            </h2>
+
+            <p>
+                At Rent a Ride, we believe that renting a car
+                should be simple, affordable and stress-free.
+            </p>
+
+            <p>
+                Whether you need a car for a business trip,
+                family vacation, weekend getaway or special
+                occasion, we have the right vehicle for you.
+            </p>
+
+            <div class="about-list">
+
+                <div>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Well maintained vehicles
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Easy online booking
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Transparent pricing
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Friendly customer support
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <div>
+
+                <span>NEED HELP?</span>
+
+                <h2>Ready to Hit the Road?</h2>
+
+                <p>
+                    Book your perfect car today and start
+                    your journey with Rent a Ride.
+                </p>
+
+            </div>
+
+            <div class="contact-buttons">
+
+                <a href="tel:+919876543210" class="contact-btn">
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </a>
+
+                <button class="contact-btn white" onclick="scrollToCars()">
+                    Browse Cars
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-car-side"></i>
+                <span>Rent a <b>Ride</b></span>
+            </a>
+
+            <p>
+                Your trusted partner for comfortable,
+                affordable and reliable car rentals.
+            </p>
+
+            <div class="socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#cars">Cars</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Car Categories</h3>
+
+            <a href="#cars">SUV Cars</a>
+            <a href="#cars">Luxury Cars</a>
+            <a href="#cars">Sports Cars</a>
+            <a href="#cars">Sedan Cars</a>
+            <a href="#cars">Economy Cars</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Contact</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Hyderabad, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                hello@rentaride.com
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Rent a Ride. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     BOOKING MODAL
+===================================================== -->
+
+<div class="modal" id="bookingModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeBooking()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-header">
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <div>
+                <span>BOOK YOUR CAR</span>
+                <h2 id="selectedCar">Car Name</h2>
+            </div>
+
+        </div>
+
+
+        <form id="bookingForm" onsubmit="goToPayment(event)">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                           id="customerName"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input type="tel"
+                           id="customerPhone"
+                           placeholder="+91 XXXXX XXXXX"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Pick-up Date</label>
+
+                    <input type="date"
+                           id="bookingPickup"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Drop-off Date</label>
+
+                    <input type="date"
+                           id="bookingDropoff"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Pick-up Location</label>
+
+                <select id="bookingLocation" required>
+
+                    <option value="">Select location</option>
+                    <option>Hyderabad</option>
+                    <option>Vijayawada</option>
+                    <option>Visakhapatnam</option>
+                    <option>Bengaluru</option>
+                    <option>Chennai</option>
+                    <option>Mumbai</option>
+                    <option>Delhi</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="booking-summary">
+
+                <div>
+                    <span>Car</span>
+                    <strong id="summaryCar">-</strong>
+                </div>
+
+                <div>
+                    <span>Price / Day</span>
+                    <strong id="summaryPrice">₹0</strong>
+                </div>
+
+                <div>
+                    <span>Rental Days</span>
+                    <strong id="summaryDays">1</strong>
+                </div>
+
+                <div class="total">
+                    <span>Total</span>
+                    <strong id="summaryTotal">₹0</strong>
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="confirm-btn">
+                Continue to Payment
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     PAYMENT MODAL
+===================================================== -->
+
+<div class="modal" id="paymentModal">
+
+    <div class="modal-content payment-content">
+
+        <button class="close-modal" onclick="closePayment()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-header">
+
+            <div class="modal-icon payment-icon">
+                <i class="fa-solid fa-credit-card"></i>
+            </div>
+
+            <div>
+                <span>SECURE PAYMENT</span>
+                <h2>Payment Details</h2>
+            </div>
+
+        </div>
+
+
+        <div class="payment-total">
+
+            <span>Total Amount</span>
+
+            <strong id="paymentAmount">
+                ₹0
+            </strong>
+
+        </div>
+
+
+        <div class="payment-methods">
+
+            <button class="payment-method active"
+                    onclick="selectPayment('card', this)">
+
+                <i class="fa-solid fa-credit-card"></i>
+                Card
+
+            </button>
+
+            <button class="payment-method"
+                    onclick="selectPayment('upi', this)">
+
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                UPI
+
+            </button>
+
+            <button class="payment-method"
+                    onclick="selectPayment('cash', this)">
+
+                <i class="fa-solid fa-money-bill"></i>
+                Cash
+
+            </button>
+
+        </div>
+
+
+        <!-- CARD PAYMENT -->
+
+        <div id="cardPayment" class="payment-form">
+
+            <div class="form-group">
+
+                <label>Card Holder Name</label>
+
+                <input type="text"
+                       id="cardName"
+                       placeholder="Name on card">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Card Number</label>
+
+                <input type="text"
+                       id="cardNumber"
+                       maxlength="19"
+                       placeholder="1234 5678 9012 3456">
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Expiry Date</label>
+
+                    <input type="text"
+                           placeholder="MM/YY"
+                           maxlength="5">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>CVV</label>
+
+                    <input type="password"
+                           placeholder="123"
+                           maxlength="3">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- UPI PAYMENT -->
+
+        <div id="upiPayment"
+             class="payment-form hidden">
+
+            <div class="form-group">
+
+                <label>UPI ID</label>
+
+                <input type="text"
+                       id="upiId"
+                       placeholder="example@upi">
+
+            </div>
+
+            <div class="upi-info">
+
+                <i class="fa-solid fa-mobile-screen"></i>
+
+                <p>
+                    Enter your UPI ID and click
+                    Pay Now to complete the booking.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CASH PAYMENT -->
+
+        <div id="cashPayment"
+             class="payment-form hidden">
+
+            <div class="cash-info">
+
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+
+                <h3>Pay at Pickup</h3>
+
+                <p>
+                    You can pay the rental amount
+                    in cash when you collect your car.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button class="pay-btn"
+                onclick="processPayment()">
+
+            <i class="fa-solid fa-lock"></i>
+
+            Pay Now
+
+        </button>
+
+        <p class="secure-text">
+            <i class="fa-solid fa-shield-halved"></i>
+            Your payment information is secure
+        </p>
+
+    </div>
+</div>
+
+
+<!-- ================= SUCCESS TOAST ================= -->
+
+<div class="toast" id="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <div>
+        <strong>Booking Confirmed!</strong>
+        <p>Thank you for choosing Rent a Ride.</p>
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
